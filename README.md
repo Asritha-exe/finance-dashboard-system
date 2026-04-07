@@ -1,15 +1,20 @@
 ﻿# Finance Data Processing and Access Control Backend
 
 ## Project Overview
-This is a clean Django REST API for managing financial records with strict role-based access.
-It supports Admin, Analyst, and Viewer roles, plus dashboard summary APIs for insights.
-Built to be simple, readable, and production-style with clear separation of concerns.
+A clean Django REST API for managing financial records with strict role-based access.
+Supports Admin, Analyst, and Viewer roles plus dashboard summary APIs for insights.
+Designed to be simple, readable, and deployment-ready.
 
 ## Tech Stack
 - Django
 - Django REST Framework
 - SQLite
 - JWT (SimpleJWT)
+
+## Live URLs
+- API Base URL: `https://your-app.onrender.com`
+- Swagger Docs: `https://your-app.onrender.com/swagger/`
+- ReDoc Docs: `https://your-app.onrender.com/redoc/`
 
 ## Features Implemented
 - User & Role Management
@@ -29,7 +34,7 @@ project/
   finance/
 ```
 
-## Setup Instructions
+## Local Setup
 1. Clone the repo:
 ```
 git clone <repo-url>
@@ -53,6 +58,27 @@ python manage.py migrate
 ```
 python manage.py runserver
 ```
+
+## Deployment (Render)
+1. Push the project to GitHub.
+2. Create a new Render Web Service.
+3. Build command:
+```
+pip install -r requirements.txt && python manage.py collectstatic --noinput
+```
+4. Start command:
+```
+web: gunicorn config.wsgi
+```
+5. Set environment variables:
+- `DJANGO_SECRET_KEY`
+- `DJANGO_DEBUG=False`
+- `DJANGO_ALLOWED_HOSTS=your-app.onrender.com`
+
+## API Documentation
+- Swagger UI: `/swagger/`
+- ReDoc UI: `/redoc/`
+- OpenAPI schema: `/api/schema/`
 
 ## API Endpoints
 ### Auth
@@ -93,7 +119,6 @@ python manage.py runserver
 - Minimal architecture to keep code clear
 
 ## Future Improvements
-- Configurable pagination
 - Unit tests and CI
 - Advanced analytics and exports
 - Docker support
